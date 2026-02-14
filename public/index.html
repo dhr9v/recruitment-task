@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- Login Form -->
+        <div id="loginForm" class="bg-white rounded-lg shadow-md p-8 space-y-6">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
+                <p class="text-gray-600 mt-2">Sign in to your account</p>
+            </div>
+            
+            <form id="login" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                        placeholder="Enter your email"
+                    >
+                    <div id="email-error" class="mt-1 text-red-500 text-sm hidden">Please enter a valid email</div>
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                        placeholder="Enter your password"
+                    >
+                    <div id="password-error" class="mt-1 text-red-500 text-sm hidden">Password is required</div>
+                </div>
+                
+                <div id="general-error" class="text-red-500 text-sm text-center hidden">Error message</div>
+                
+                <button 
+                    type="submit" 
+                    id="login-btn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 transform hover:scale-[1.02] btn-primary"
+                >
+                    Sign In
+                </button>
+                
+
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-gray-600">Don't have an account? <a href="#" id="show-register" class="text-blue-600 hover:text-blue-800 font-medium">Sign up</a></p>
+            </div>
+        </div>
+        
+        <!-- Registration Form -->
+        <div id="registerForm" class="hidden bg-white rounded-lg shadow-md p-8 space-y-6">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+                <p class="text-gray-600 mt-2">Sign up to get started</p>
+            </div>
+            
+            <form id="register" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            required 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                            placeholder="First name"
+                        >
+                        <div id="firstname-error" class="mt-1 text-red-500 text-sm hidden">First name is required</div>
+                    </div>
+                    
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            required 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                            placeholder="Last name"
+                        >
+                        <div id="lastname-error" class="mt-1 text-red-500 text-sm hidden">Last name is required</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input 
+                        type="email" 
+                        id="reg-email" 
+                        name="email" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                        placeholder="Enter your email"
+                    >
+                    <div id="reg-email-error" class="mt-1 text-red-500 text-sm hidden">Please enter a valid email</div>
+                </div>
+                
+                <div>
+                    <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input 
+                        type="password" 
+                        id="reg-password" 
+                        name="password" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition form-control"
+                        placeholder="Create a password"
+                        minlength="6"
+                    >
+                    <div id="reg-password-error" class="mt-1 text-red-500 text-sm hidden">Password must be at least 6 characters</div>
+                </div>
+                
+                <div id="reg-general-error" class="text-red-500 text-sm text-center hidden">Error message</div>
+                
+                <button 
+                    type="submit" 
+                    id="register-btn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 transform hover:scale-[1.02] btn-primary"
+                >
+                    Create Account
+                </button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-gray-600">Already have an account? <a href="#" id="show-login" class="text-blue-600 hover:text-blue-800 font-medium">Sign in</a></p>
+            </div>
+        </div>
+        
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
